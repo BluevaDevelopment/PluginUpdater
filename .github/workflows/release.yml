@@ -28,8 +28,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Quartz
-        uses: ./.github/actions/setup-quartz
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -84,7 +87,7 @@ jobs:
           exit 1
 
       - name: Build the jar
-        run: ./gradlew shadowJar --no-daemon --stacktrace -Pquartz.embed="$QUARTZ_EMBED" -Pquartz.jvm="$QUARTZ_JVM" -Pquartz.natives="$QUARTZ_NATIVES" -Pquartz.library="$QUARTZ_LIBRARY"
+        run: ./gradlew shadowJar --no-daemon --stacktrace
 
       - name: Publish GitHub release
         env:
